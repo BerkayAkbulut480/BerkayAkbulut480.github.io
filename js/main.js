@@ -45,7 +45,6 @@
       'projects.filter3d': '3D Tasarım',
       'projects.catSoftware': 'Yazılım & AI',
       'projects.cat3d': '3D Tasarım',
-      'projects.rendersBadge': '2 Render',
       'projects.erBadge': 'ER Diyagramı',
       'projects.chartsBadge': '2 Grafik',
       'projects.details': 'Detaylar',
@@ -60,7 +59,7 @@
 
       'proj.blender.title': 'Blender 3D Oyun Varlıkları',
       'proj.blender.desc':
-        'Low-poly modelleme, UV açılımı ve manuel shader node kurulumlarıyla oyun motorları için optimize edilmiş özel silah, alet ve ekipmanlar. Şam çeliği bıçak, çivili beyzbol sopası ve özel donanım varlıklarını içerir.',
+        'Low-poly modelleme, UV açılımı ve manuel shader node kurulumlarıyla oyun motorları için optimize edilmiş özel silah, alet ve ekipmanlar. Çivili beyzbol sopası ve oyun motoruna hazır özel donanım varlıklarını içerir.',
 
       'proj.mssql.title': 'Elektronik & Robotik Üretim Veritabanı (MS SQL)',
       'proj.mssql.desc':
@@ -148,7 +147,6 @@
       'projects.filter3d': '3D Design',
       'projects.catSoftware': 'Software & AI',
       'projects.cat3d': '3D Design',
-      'projects.rendersBadge': '2 Renders',
       'projects.erBadge': 'ER Diagram',
       'projects.chartsBadge': '2 Charts',
       'projects.details': 'Details',
@@ -163,7 +161,7 @@
 
       'proj.blender.title': 'Blender 3D Low-Poly Game Assets',
       'proj.blender.desc':
-        'Custom weapons, tools, and props optimized for game engines using low-poly modeling, UV unwrapping, and manual shader node setups. Includes a Damascus steel knife, spiked baseball bat, and custom gear.',
+        'Custom weapons, tools, and props optimized for game engines using low-poly modeling, UV unwrapping, and manual shader node setups. Includes a spiked baseball bat and custom game-ready prop assets.',
 
       'proj.mssql.title': 'Manufacturing Relational Database (MS SQL)',
       'proj.mssql.desc':
@@ -279,11 +277,6 @@
       githubUrl: null,
       images: [
         {
-          src: 'assets/projects/bicak.png',
-          captionTr: 'Şam Çeliği Bıçak — Blender Cycles Render',
-          captionEn: 'Damascus Steel Knife — Blender Cycles Render'
-        },
-        {
           src: 'assets/projects/civili-baseball-sopasi.png',
           captionTr: 'Çivili Beyzbol Sopası — Blender Cycles Render',
           captionEn: 'Spiked Baseball Bat — Blender Cycles Render'
@@ -295,7 +288,7 @@
           'Oyun motorları ve özel sunucular için performans ve görsel kalite dengesini gözeten low-poly 3D model ve materyal koleksiyonu.',
         highlights: [
           'Temiz topoloji ve düşük poligon bütçesi ile oyun motoru optimizasyonu',
-          'Şam çeliği bıçak, çivili beyzbol sopası ve özel ekipman modelleri',
+          'Çivili beyzbol sopası ve oyun motoruna hazır özel ekipman modelleri',
           'Dikişsiz UV açılımı ve manuel Blender Shader Node kurulumları'
         ]
       },
@@ -305,7 +298,7 @@
           'Game-ready low-poly 3D models and procedural materials crafted for real-time engines and custom game servers.',
         highlights: [
           'Clean topology and strict polygon budgets for game engine performance',
-          'Damascus steel knife, spiked baseball bat, and custom prop gear',
+          'Spiked baseball bat and custom game-ready prop gear',
           'Clean UV unwrapping and manual Blender Shader Node workflows'
         ]
       }
