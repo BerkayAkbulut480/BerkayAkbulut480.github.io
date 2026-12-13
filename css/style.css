@@ -407,17 +407,31 @@ ul {
 }
 
 .brand-badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--ocean);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
-  border: 1px solid rgba(16, 185, 129, 0.42);
+  border: 1.5px solid rgba(16, 185, 129, 0.52);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-smooth);
+}
+
+.brand-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-brand:hover .brand-badge {
+  border-color: var(--ocean);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.42);
+  transform: scale(1.04);
 }
 
 .nav-links {
