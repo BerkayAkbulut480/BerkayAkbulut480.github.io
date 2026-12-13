@@ -46,6 +46,8 @@
       'projects.catSoftware': 'Yazılım & AI',
       'projects.cat3d': '3D Tasarım',
       'projects.rendersBadge': '2 Render',
+      'projects.erBadge': 'ER Diyagramı',
+      'projects.chartsBadge': '2 Grafik',
       'projects.details': 'Detaylar',
 
       'proj.chat.title': 'Gerçek Zamanlı Sohbet & P2P İletişim Uygulaması',
@@ -147,6 +149,8 @@
       'projects.catSoftware': 'Software & AI',
       'projects.cat3d': '3D Design',
       'projects.rendersBadge': '2 Renders',
+      'projects.erBadge': 'ER Diagram',
+      'projects.chartsBadge': '2 Charts',
       'projects.details': 'Details',
 
       'proj.chat.title': 'Real-Time Chat & P2P Communication App',
