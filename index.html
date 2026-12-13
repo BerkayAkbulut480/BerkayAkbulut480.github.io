@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Berkay Akbulut — Yazılım Geliştirici, IT Sistem Uzmanı Adayı ve 3D Asset Tasarımcısı kişisel portföy sitesi." />
+  <meta name="theme-color" content="#0B131E" />
+  <title>Berkay Akbulut — Portföy</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B131E'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310B981' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338BDF8' font-family='sans-serif' font-weight='800' font-size='26'%3EBA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="hero-active">
+
+  <!-- =====================================================================
+       HERO SECTION (Full-screen 100vh Nature Slideshow + Slide-Up Curtain)
+  ===================================================================== -->
+  <section id="hero" class="hero" aria-label="Giriş">
+    <!-- Pure Nature Turkish Landscape Slideshow -->
+    <div class="hero-slideshow" aria-hidden="true">
+      <div class="hero-slide is-active" style="background-image: url('assets/bg/kackar-peaks.jpg');" data-location-tr="Kaçkar Dağları" data-location-en="Kaçkar Mountains"></div>
+      <div class="hero-slide" style="background-image: url('assets/bg/blacksea-forest.jpg');" data-location-tr="Karadeniz Ormanları" data-location-en="Black Sea Highlands"></div>
+      <div class="hero-slide" style="background-image: url('assets/bg/kazdaglari-mist.jpg');" data-location-tr="Kazdağları" data-location-en="Mount Ida (Kazdağları)"></div>
+      <div class="hero-slide" style="background-image: url('assets/bg/alpine-lake.jpg');" data-location-tr="Alpin Buzul Gölü" data-location-en="Alpine Glacial Lake"></div>
+    </div>
+
+    <!-- Subtle Deep Blue-Green Atmospheric Overlay -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Dead-Center Hero Content -->
+    <div class="hero-center">
+      <!-- Knockout / Glass-Through Name Typography -->
+      <h1 class="hero-name" aria-label="Berkay Akbulut">
+        <span class="hero-name-text" data-text="BERKAY AKBULUT">BERKAY AKBULUT</span>
+      </h1>
+
+      <!-- Hybrid Title -->
+      <p class="hero-title" data-i18n="hero.title">
+        Yazılım Geliştirici • IT Sistem Uzmanı Adayı • 3D Asset Tasarımcısı
+      </p>
+
+      <!-- Primary CTA Button -->
+      <button type="button" id="enterPortfolioBtn" class="btn-hero-cta">
+        <span data-i18n="hero.cta">Beni Tanı</span>
+        <svg class="btn-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Language Toggle Slider (Directly below CTA) -->
+      <div class="lang-toggle-wrap">
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Dil değiştir / Switch language" aria-pressed="false">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-option is-selected" data-lang-label="tr">TR</span>
+          <span class="lang-option" data-lang-label="en">EN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimal Bottom Bar: Slide Location + Dots -->
+    <div class="hero-footer">
+      <div class="hero-location">
+        <span class="location-dot" aria-hidden="true"></span>
+        <span id="heroLocationLabel">Kaçkar Dağları</span>
+      </div>
+      <div class="hero-dots" role="tablist" aria-label="Manzara slaytları">
+        <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slayt 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slayt 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slayt 3"></button>
+        <button type="button" class="hero-dot" data-slide="3" aria-label="Slayt 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STICKY NAVBAR (Revealed once inside Portfolio)
+  ===================================================================== -->
+  <header id="navbar" class="navbar" aria-label="Ana gezinme">
+    <div class="container navbar-inner">
+      <button type="button" id="returnHeroBtn" class="nav-brand" title="Kapak ekranına dön">
+        <span class="brand-badge">BA</span>
+        <span class="brand-name">Berkay Akbulut</span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Bölümler">
+        <a href="#about" class="nav-link" data-i18n="nav.about">Hakkımda</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projeler</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Deneyim</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">İletişim</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Synced Language Toggle Slider -->
+        <button type="button" class="lang-toggle lang-toggle--compact" data-lang-toggle aria-label="Dil değiştir / Switch language" aria-pressed="false">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-option is-selected" data-lang-label="tr">TR</span>
+          <span class="lang-option" data-lang-label="en">EN</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN PORTFOLIO CONTENT
+  ===================================================================== -->
+  <main id="portfolioMain" class="portfolio-main" tabindex="-1">
+    <!-- Subtle Ambient Background Glows -->
+    <div class="ambient-glow ambient-glow--emerald" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--ocean" aria-hidden="true"></div>
+
+    <!-- -------------------------------------------------------------------
+         SECTION A: ABOUT & TECH STACK
+    ------------------------------------------------------------------- -->
+    <section id="about" class="section section-about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">01 // HAKKIMDA</span>
+          <h2 class="section-title" data-i18n="about.heading">Hakkımda &amp; Teknoloji Yığını</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Bio & Highlights -->
+          <div class="about-bio-col reveal">
+            <div class="glass-card about-bio-card">
+              <div class="bio-status">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span data-i18n="about.status">Balıkesir Üniversitesi • Bilgisayar Programcılığı</span>
+              </div>
+
+              <p class="bio-lead" data-i18n="about.bio">
+                Balıkesir Üniversitesi Bilgisayar Programcılığı öğrencisiyim. Yazılım geliştirme, kurumsal BT altyapısı ve oyun motorlarına uyumlu low-poly 3D modelleme alanlarını birleştirerek işlevsel ve görsel açıdan güçlü projeler üretiyorum.
+              </p>
+
+              <p class="bio-sub" data-i18n="about.bioExtra">
+                Gerçek zamanlı ağ uygulamaları, yapay zeka destekli belge sistemleri, kurumsal sunucu/sanallaştırma yönetimi ve Blender ile optimize edilmiş 3D oyun varlıkları geliştirerek disiplinler arası çözümler oluşturuyorum.
+              </p>
+
+              <div class="bio-pillars">
+                <div class="pillar-item">
+                  <span class="pillar-icon" aria-hidden="true">&lt;/&gt;</span>
+                  <div>
+                    <strong data-i18n="about.pillar1Title">Yazılım &amp; AI</strong>
+                    <span data-i18n="about.pillar1Desc">Full-stack &amp; RAG/ML sistemleri</span>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-icon" aria-hidden="true">⬡</span>
+                  <div>
+                    <strong data-i18n="about.pillar2Title">IT Altyapısı</strong>
+                    <span data-i18n="about.pillar2Desc">Sunucu, ağ &amp; sanallaştırma</span>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-icon" aria-hidden="true">◈</span>
+                  <div>
+                    <strong data-i18n="about.pillar3Title">3D Tasarım</strong>
+                    <span data-i18n="about.pillar3Desc">Low-poly oyun varlıkları</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Categorized Skill Badges (NO Percentage Bars) -->
+          <div class="about-skills-col">
+            <!-- Category 1: Software & AI -->
+            <div class="glass-card skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-group-dot dot--ocean" aria-hidden="true"></span>
+                <h3 data-i18n="skills.software">Yazılım &amp; Yapay Zeka</h3>
+              </div>
+              <div class="skill-badges">
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">C# / .NET</span>
+                <span class="skill-badge">Node.js</span>
+                <span class="skill-badge">Express</span>
+                <span class="skill-badge">Socket.IO</span>
+                <span class="skill-badge">HTML / CSS</span>
+                <span class="skill-badge">SQL</span>
+                <span class="skill-badge">Scikit-learn</span>
+                <span class="skill-badge">RAG / LLM</span>
+              </div>
+            </div>
+
+            <!-- Category 2: IT & Infrastructure -->
+            <div class="glass-card skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-group-dot dot--emerald" aria-hidden="true"></span>
+                <h3 data-i18n="skills.it">IT &amp; Sistem Altyapısı</h3>
+              </div>
+              <div class="skill-badges">
+                <span class="skill-badge">Windows Server 2022</span>
+                <span class="skill-badge">Proxmox Virtualization</span>
+                <span class="skill-badge">MS SQL Server</span>
+                <span class="skill-badge">Network Switches &amp; Firewall (MAC Filtering)</span>
+                <span class="skill-badge">NAS</span>
+                <span class="skill-badge">Fiber Cabling</span>
+                <span class="skill-badge">Linux (WSL)</span>
+                <span class="skill-badge">Git &amp; GitHub</span>
+              </div>
+            </div>
+
+            <!-- Category 3: 3D Design -->
+            <div class="glass-card skill-group reveal">
+              <div class="skill-group-head">
+                <span class="skill-group-dot dot--teal" aria-hidden="true"></span>
+                <h3 data-i18n="skills.design3d">3D Tasarım</h3>
+              </div>
+              <div class="skill-badges">
+                <span class="skill-badge skill-badge--accent">Blender</span>
+                <span class="skill-badge">Low-Poly Modeling</span>
+                <span class="skill-badge">UV Mapping</span>
+                <span class="skill-badge">Procedural Shading</span>
+                <span class="skill-badge">Game Engine Optimization</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION B: PROJECTS (Filterable Card Grid)
+    ------------------------------------------------------------------- -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow" data-i18n="projects.eyebrow">02 // PROJELER</span>
+            <h2 class="section-title" data-i18n="projects.heading">Öne Çıkan Projeler</h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="filter-bar" role="group" aria-label="Proje kategorileri">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="projects.filterAll">Tümü</button>
+            <button type="button" class="filter-btn" data-filter="software" data-i18n="projects.filterSoftware">Yazılım &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="3d" data-i18n="projects.filter3d">3D Tasarım</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: Real-Time Chat & P2P -->
+          <article class="glass-card project-card reveal" data-category="software" data-project-id="chat">
+            <div class="project-visual visual--chat" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gChat" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0D2235" />
+                    <stop offset="1" stop-color="#0A2926" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#gChat)" />
+                <g opacity="0.18" stroke="#38BDF8" stroke-width="0.7">
+                  <path d="M0 40H400M0 80H400M0 120H400M0 160H400" />
+                  <path d="M50 0V200M150 0V200M250 0V200M350 0V200" />
+                </g>
+                <!-- P2P Node Links -->
+                <path d="M96 105 C150 55, 250 55, 304 105" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5" />
+                <path d="M96 105 C150 155, 250 155, 304 105" stroke="#38BDF8" stroke-width="2" opacity="0.85" />
+                <!-- Chat Bubble Cards -->
+                <rect x="44" y="78" width="96" height="54" rx="10" fill="#111D2C" stroke="#38BDF8" stroke-width="1.5" />
+                <rect x="58" y="92" width="52" height="6" rx="3" fill="#38BDF8" opacity="0.85" />
+                <rect x="58" y="106" width="68" height="6" rx="3" fill="#94A3B8" opacity="0.5" />
+                <circle cx="126" cy="118" r="4" fill="#10B981" />
+
+                <rect x="260" y="78" width="96" height="54" rx="10" fill="#111D2C" stroke="#10B981" stroke-width="1.5" />
+                <rect x="274" y="92" width="62" height="6" rx="3" fill="#10B981" opacity="0.85" />
+                <rect x="274" y="106" width="46" height="6" rx="3" fill="#94A3B8" opacity="0.5" />
+                <circle cx="342" cy="118" r="4" fill="#38BDF8" />
+
+                <!-- Center Socket Hub -->
+                <circle cx="200" cy="105" r="22" fill="#0B131E" stroke="#10B981" stroke-width="2" />
+                <circle cx="200" cy="105" r="10" fill="#38BDF8" opacity="0.25" />
+                <circle cx="200" cy="105" r="4.5" fill="#10B981" />
+              </svg>
+              <span class="project-cat-tag" data-i18n="projects.catSoftware">Yazılım &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.chat.title">Gerçek Zamanlı Sohbet &amp; P2P İletişim Uygulaması</h3>
+              <p class="project-desc" data-i18n="proj.chat.desc">
+                Node.js, Express ve Socket.IO ile geliştirilen gerçek zamanlı mesajlaşma platformu. Oda kodları, yazıyor göstergesi, okundu bilgisi, koyu/açık tema ve doğrudan dosya/PNG görsel paylaşımı sunar.
+              </p>
+              <div class="project-tags">
+                <span>Node.js</span>
+                <span>Express</span>
+                <span>Socket.IO</span>
+                <span>P2P</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/BerkayAkbulut480/p2p-sohbet-projesi" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="chat">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="chat" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: PDF RAG Assistant -->
+          <article class="glass-card project-card reveal" data-category="software" data-project-id="rag">
+            <div class="project-visual visual--rag" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gRag" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0B1F2E" />
+                    <stop offset="1" stop-color="#0C2A23" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#gRag)" />
+                <!-- PDF Document -->
+                <rect x="46" y="46" width="76" height="104" rx="8" fill="#111D2C" stroke="#38BDF8" stroke-width="1.5" />
+                <rect x="60" y="66" width="48" height="6" rx="3" fill="#38BDF8" />
+                <rect x="60" y="82" width="42" height="5" rx="2.5" fill="#94A3B8" opacity="0.55" />
+                <rect x="60" y="95" width="48" height="5" rx="2.5" fill="#94A3B8" opacity="0.55" />
+                <rect x="60" y="108" width="34" height="5" rx="2.5" fill="#10B981" opacity="0.8" />
+                <rect x="60" y="126" width="30" height="12" rx="4" fill="#10B981" opacity="0.2" stroke="#10B981" stroke-width="1" />
+                <!-- Vector Nodes -->
+                <path d="M122 98 H168" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 4" />
+                <circle cx="195" cy="68" r="10" fill="#111D2C" stroke="#10B981" stroke-width="1.5" />
+                <circle cx="222" cy="100" r="12" fill="#111D2C" stroke="#38BDF8" stroke-width="1.5" />
+                <circle cx="192" cy="132" r="10" fill="#111D2C" stroke="#10B981" stroke-width="1.5" />
+                <path d="M195 78 L214 92 M195 122 L214 108 M195 78 L192 122" stroke="#38BDF8" stroke-width="1.2" opacity="0.65" />
+                <!-- AI Answer Box -->
+                <path d="M234 100 H266" stroke="#10B981" stroke-width="1.8" />
+                <rect x="266" y="58" width="90" height="84" rx="10" fill="#111D2C" stroke="#10B981" stroke-width="1.5" />
+                <circle cx="284" cy="76" r="5" fill="#10B981" />
+                <rect x="296" y="73" width="44" height="6" rx="3" fill="#E2E8F0" opacity="0.8" />
+                <rect x="280" y="94" width="60" height="5" rx="2.5" fill="#38BDF8" opacity="0.7" />
+                <rect x="280" y="107" width="52" height="5" rx="2.5" fill="#94A3B8" opacity="0.55" />
+                <rect x="280" y="120" width="38" height="5" rx="2.5" fill="#10B981" opacity="0.7" />
+              </svg>
+              <span class="project-cat-tag" data-i18n="projects.catSoftware">Yazılım &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.rag.title">PDF RAG Asistanı</h3>
+              <p class="project-desc" data-i18n="proj.rag.desc">
+                Yüklenen PDF belgelerini analiz eden ve vektör tabanlı Retrieval-Augmented Generation (RAG) mimarisiyle soruları doğru biçimde yanıtlayan yapay zeka asistanı. Belge içeriğinden bağlamsal parçalar çıkararak güvenilir yanıtlar üretir.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>RAG / LLM</span>
+                <span>Vector DB</span>
+                <span>NLP</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/BerkayAkbulut480/pdf-rag-asistani" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="rag">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="rag" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Blender 3D Game Assets -->
+          <article class="glass-card project-card reveal" data-category="3d" data-project-id="blender">
+            <div class="project-visual visual--3d">
+              <img src="assets/projects/bicak.png" alt="Blender 3D Şam Çeliği Bıçak Render" class="project-thumb-img" loading="lazy" />
+              <span class="project-cat-tag project-cat-tag--3d" data-i18n="projects.cat3d">3D Tasarım</span>
+              <span class="project-media-badge" data-i18n="projects.rendersBadge">2 Render</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.blender.title">Blender 3D Oyun Varlıkları</h3>
+              <p class="project-desc" data-i18n="proj.blender.desc">
+                Low-poly modelleme, UV açılımı ve manuel shader node kurulumlarıyla oyun motorları için optimize edilmiş özel silah, alet ve ekipmanlar. Şam çeliği bıçak, çivili beyzbol sopası ve özel donanım varlıklarını içerir.
+              </p>
+              <div class="project-tags">
+                <span>Blender</span>
+                <span>Low-Poly</span>
+                <span>UV Mapping</span>
+                <span>Shader Nodes</span>
+              </div>
+              <div class="project-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="blender" hidden>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="blender" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: MS SQL Manufacturing DB -->
+          <article class="glass-card project-card reveal" data-category="software" data-project-id="mssql">
+            <div class="project-visual visual--db" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gDb" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0C1E32" />
+                    <stop offset="1" stop-color="#0B2624" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#gDb)" />
+                <!-- ER Relations -->
+                <path d="M138 78 H164 V100 H176" stroke="#38BDF8" stroke-width="1.6" />
+                <path d="M244 100 H266 V78 H278" stroke="#10B981" stroke-width="1.6" />
+                <path d="M244 116 H266 V136 H278" stroke="#38BDF8" stroke-width="1.6" />
+                <!-- Table 1 -->
+                <rect x="44" y="48" width="94" height="62" rx="7" fill="#111D2C" stroke="#38BDF8" stroke-width="1.4" />
+                <rect x="44" y="48" width="94" height="18" rx="7" fill="#38BDF8" fill-opacity="0.22" />
+                <rect x="54" y="75" width="54" height="5" rx="2.5" fill="#10B981" />
+                <rect x="54" y="87" width="68" height="4" rx="2" fill="#94A3B8" opacity="0.6" />
+                <rect x="54" y="97" width="48" height="4" rx="2" fill="#94A3B8" opacity="0.45" />
+                <!-- Center DB Cylinder -->
+                <rect x="176" y="66" width="68" height="72" rx="8" fill="#111D2C" stroke="#10B981" stroke-width="1.8" />
+                <ellipse cx="210" cy="78" rx="22" ry="7" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="1.2" />
+                <path d="M188 96 C188 101 232 101 232 96" stroke="#38BDF8" stroke-width="1.2" />
+                <path d="M188 114 C188 119 232 119 232 114" stroke="#38BDF8" stroke-width="1.2" />
+                <!-- Table 2 & 3 -->
+                <rect x="278" y="48" width="80" height="48" rx="7" fill="#111D2C" stroke="#10B981" stroke-width="1.4" />
+                <rect x="288" y="64" width="48" height="5" rx="2.5" fill="#38BDF8" />
+                <rect x="288" y="76" width="56" height="4" rx="2" fill="#94A3B8" opacity="0.55" />
+
+                <rect x="278" y="112" width="80" height="48" rx="7" fill="#111D2C" stroke="#38BDF8" stroke-width="1.4" />
+                <rect x="288" y="128" width="52" height="5" rx="2.5" fill="#10B981" />
+                <rect x="288" y="140" width="44" height="4" rx="2" fill="#94A3B8" opacity="0.55" />
+              </svg>
+              <span class="project-cat-tag" data-i18n="projects.catSoftware">Yazılım &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.mssql.title">Elektronik &amp; Robotik Üretim Veritabanı (MS SQL)</h3>
+              <p class="project-desc" data-i18n="proj.mssql.desc">
+                Elektronik ve robotik üretim süreçleri üzerine modellenmiş ilişkisel veritabanı mimarisi, ER diyagramı ve MS SQL Server 2019 uygulaması. Stok, bileşen, üretim hattı ve kalite takip tablolarını yüksek veri bütünlüğüyle yönetir.
+              </p>
+              <div class="project-tags">
+                <span>MS SQL Server</span>
+                <span>T-SQL</span>
+                <span>ER Diagram</span>
+                <span>Relational DB</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/BerkayAkbulut480/Elektronik-Robotik-Uretim-Veritabani" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="mssql">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="mssql" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: Hybrid Image Classification (MobileNetV2) -->
+          <article class="glass-card project-card reveal" data-category="software" data-project-id="mobilenet">
+            <div class="project-visual visual--ml" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gMl" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0C1C2E" />
+                    <stop offset="1" stop-color="#0B2923" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#gMl)" />
+                <!-- Vision Bounding Box -->
+                <rect x="46" y="54" width="106" height="92" rx="8" fill="#111D2C" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6 4" />
+                <path d="M62 114 L74 96 H120 L134 114 Z" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.5" />
+                <circle cx="78" cy="118" r="7" fill="#0B131E" stroke="#10B981" stroke-width="1.8" />
+                <circle cx="120" cy="118" r="7" fill="#0B131E" stroke="#10B981" stroke-width="1.8" />
+                <!-- Neural Net Layers -->
+                <g stroke="#38BDF8" stroke-width="1" opacity="0.55">
+                  <line x1="156" y1="100" x2="210" y2="66" />
+                  <line x1="156" y1="100" x2="210" y2="100" />
+                  <line x1="156" y1="100" x2="210" y2="134" />
+                  <line x1="210" y1="66" x2="264" y2="82" />
+                  <line x1="210" y1="100" x2="264" y2="82" />
+                  <line x1="210" y1="100" x2="264" y2="118" />
+                  <line x1="210" y1="134" x2="264" y2="118" />
+                </g>
+                <circle cx="210" cy="66" r="7" fill="#111D2C" stroke="#38BDF8" stroke-width="1.6" />
+                <circle cx="210" cy="100" r="7" fill="#111D2C" stroke="#10B981" stroke-width="1.6" />
+                <circle cx="210" cy="134" r="7" fill="#111D2C" stroke="#38BDF8" stroke-width="1.6" />
+                <circle cx="264" cy="82" r="8" fill="#10B981" fill-opacity="0.3" stroke="#10B981" stroke-width="1.6" />
+                <circle cx="264" cy="118" r="8" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.6" />
+                <!-- Classification Output Pills -->
+                <rect x="292" y="70" width="66" height="24" rx="6" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="1.2" />
+                <rect x="304" y="79" width="42" height="5" rx="2.5" fill="#10B981" />
+                <rect x="292" y="106" width="66" height="24" rx="6" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2" />
+                <rect x="304" y="115" width="36" height="5" rx="2.5" fill="#38BDF8" />
+              </svg>
+              <span class="project-cat-tag" data-i18n="projects.catSoftware">Yazılım &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.mobilenet.title">Hibrit Görüntü Sınıflandırma (MobileNetV2)</h3>
+              <p class="project-desc" data-i18n="proj.mobilenet.desc">
+                Modifiye ve stok araçları ayırt etmek üzere Google Colab üzerinde eğitilen derin öğrenme tabanlı görüntü sınıflandırma modeli. Transfer öğrenme yaklaşımıyla yüksek doğruluk ve hızlı çıkarım performansı hedefler.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>MobileNetV2</span>
+                <span>Scikit-learn</span>
+                <span>Google Colab</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/BerkayAkbulut480/MobileNetV2-ResNet50V2-Arac-Siniflandirma" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="mobilenet">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="mobilenet" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: BahceIsleriOtomasyon (C# / .NET WinForms & MS SQL) -->
+          <article class="glass-card project-card reveal" data-category="software" data-project-id="bahce">
+            <div class="project-visual visual--desktop" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gBahce" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0B2229" />
+                    <stop offset="1" stop-color="#0D291E" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#gBahce)" />
+                <!-- Desktop App Window -->
+                <rect x="48" y="32" width="304" height="136" rx="10" fill="#111D2C" stroke="#10B981" stroke-width="1.5" />
+                <rect x="48" y="32" width="304" height="24" rx="10" fill="#0B131E" />
+                <circle cx="64" cy="44" r="3.5" fill="#F87171" opacity="0.8" />
+                <circle cx="76" cy="44" r="3.5" fill="#FBBF24" opacity="0.8" />
+                <circle cx="88" cy="44" r="3.5" fill="#10B981" opacity="0.9" />
+                <!-- Sidebar -->
+                <rect x="58" y="64" width="66" height="94" rx="6" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.25" />
+                <rect x="66" y="74" width="48" height="7" rx="3.5" fill="#10B981" />
+                <rect x="66" y="90" width="42" height="5" rx="2.5" fill="#94A3B8" opacity="0.5" />
+                <rect x="66" y="103" width="46" height="5" rx="2.5" fill="#94A3B8" opacity="0.5" />
+                <rect x="66" y="116" width="38" height="5" rx="2.5" fill="#94A3B8" opacity="0.5" />
+                <rect x="66" y="129" width="44" height="5" rx="2.5" fill="#38BDF8" opacity="0.7" />
+                <!-- KPI Cards & Data Grid -->
+                <rect x="134" y="64" width="64" height="34" rx="6" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.1" />
+                <rect x="206" y="64" width="64" height="34" rx="6" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.1" />
+                <rect x="278" y="64" width="64" height="34" rx="6" fill="#14B8A6" fill-opacity="0.14" stroke="#14B8A6" stroke-width="1.1" />
+                <rect x="134" y="106" width="208" height="52" rx="6" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.22" />
+                <rect x="144" y="116" width="188" height="6" rx="3" fill="#38BDF8" opacity="0.35" />
+                <rect x="144" y="130" width="150" height="5" rx="2.5" fill="#94A3B8" opacity="0.45" />
+                <rect x="144" y="142" width="172" height="5" rx="2.5" fill="#10B981" opacity="0.5" />
+              </svg>
+              <span class="project-cat-tag" data-i18n="projects.catSoftware">Yazılım &amp; AI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="proj.bahce.title">Bahçe İşleri Otomasyon Sistemi</h3>
+              <p class="project-desc" data-i18n="proj.bahce.desc">
+                C# / .NET Windows Forms ve MS SQL Server ile geliştirilen kapsamlı işletme otomasyon uygulaması. Dashboard özeti, ürün, kategori, müşteri, çalışan, satıcı, nakliyeci ve sipariş yönetimi modüllerini tek arayüzde birleştirir.
+              </p>
+              <div class="project-tags">
+                <span>C# / .NET</span>
+                <span>Windows Forms</span>
+                <span>MS SQL Server</span>
+                <span>T-SQL</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/BerkayAkbulut480/BahceIsleriOtomasyon" target="_blank" rel="noopener noreferrer" class="btn-card-link" data-project-github="bahce">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn-card-details" data-open-modal="bahce" data-i18n="projects.details">Detaylar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION C: EXPERIENCE & EDUCATION (Vertical Timeline)
+    ------------------------------------------------------------------- -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="exp.eyebrow">03 // DENEYİM &amp; EĞİTİM</span>
+          <h2 class="section-title" data-i18n="exp.heading">Deneyim &amp; Eğitim</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1: IT Internship -->
+          <div class="timeline-item reveal">
+            <div class="timeline-marker marker--emerald" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item1.date">2026 (30 İş Günü)</span>
+                <span class="timeline-type" data-i18n="exp.typeInternship">Staj</span>
+              </div>
+              <h3 class="timeline-role" data-i18n="exp.item1.role">Zorunlu IT Stajı — Unity Textil (Çorlu)</h3>
+              <ul class="timeline-list">
+                <li data-i18n="exp.item1.b1">Egemen ve Extrem ERP sistemlerine destek verildi; Windows Server 2022 ve Proxmox sanallaştırma ortamları yönetildi.</li>
+                <li data-i18n="exp.item1.b2">Ağ switch'leri, güvenlik duvarı MAC adresi filtreleme, NAS cihazları, fiber kablolama, IP kamera/telefon kurulumu ve donanım arıza giderme süreçleri yürütüldü.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 2: Independent 3D Asset Design -->
+          <div class="timeline-item reveal">
+            <div class="timeline-marker marker--ocean" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item2.date">Devam Ediyor</span>
+                <span class="timeline-type" data-i18n="exp.typeFreelance">Bağımsız</span>
+              </div>
+              <h3 class="timeline-role" data-i18n="exp.item2.role">Bağımsız 3D Asset Tasarımı — Blender</h3>
+              <ul class="timeline-list">
+                <li data-i18n="exp.item2.b1">Oyun motorları ve özel sunucular için low-poly optimizasyon, UV haritalama ve prosedürel materyal geliştirme çalışmaları.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 3: Education -->
+          <div class="timeline-item reveal">
+            <div class="timeline-marker marker--teal" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item3.date">Devam Ediyor</span>
+                <span class="timeline-type" data-i18n="exp.typeEducation">Eğitim</span>
+              </div>
+              <h3 class="timeline-role" data-i18n="exp.item3.role">Balıkesir Üniversitesi Meslek Yüksekokulu</h3>
+              <ul class="timeline-list">
+                <li data-i18n="exp.item3.b1">Bilgisayar Programcılığı Ön Lisans Programı.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION D: CONTACT
+    ------------------------------------------------------------------- -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="contact.eyebrow">04 // İLETİŞİM</span>
+          <h2 class="section-title" data-i18n="contact.heading">İletişime Geç</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">
+            Yazılım geliştirme, IT sistem altyapısı veya 3D asset projeleri için benimle doğrudan iletişime geçebilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <!-- Email Primary Card -->
+          <div class="glass-card contact-email-card">
+            <div class="contact-card-label" data-i18n="contact.emailLabel">E-posta</div>
+            <a href="mailto:berkay_akbulut_20@hotmail.com" class="contact-email-link">
+              berkay_akbulut_20@hotmail.com
+            </a>
+            <div class="contact-email-actions">
+              <a href="mailto:berkay_akbulut_20@hotmail.com" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span data-i18n="contact.sendMail">E-posta Gönder</span>
+              </a>
+              <button type="button" id="copyEmailBtn" class="btn-secondary" data-email="berkay_akbulut_20@hotmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span data-i18n="contact.copyEmail">Kopyala</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Link (GitHub) -->
+          <div class="contact-links-grid">
+            <a href="https://github.com/BerkayAkbulut480" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card contact-link-card--featured">
+              <div class="contact-link-icon icon--ocean" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </div>
+              <div>
+                <strong>GitHub</strong>
+                <span>@BerkayAkbulut480</span>
+                <p class="contact-link-desc" data-i18n="contact.githubDesc">Açık kaynak projelerimi ve kod depolarımı inceleyin.</p>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          © 2026 Berkay Akbulut. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span>
+        </p>
+        <button type="button" id="backToHeroFooter" class="footer-top-btn">
+          <span data-i18n="footer.backTop">Kapak Ekranına Dön</span> ↑
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       PROJECT DETAILS MODAL (with Image Gallery & Conditional GitHub CTA)
+  ===================================================================== -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="glass-card modal-dialog">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Kapat">×</button>
+      <span id="modalCategory" class="modal-category"></span>
+      <h3 id="modalTitle" class="modal-title"></h3>
+
+      <!-- Modal Image Preview / Gallery (rendered only when project has images) -->
+      <div id="modalGallery" class="modal-gallery" hidden>
+        <div class="modal-gallery-stage">
+          <img id="modalMainImage" src="" alt="" class="modal-main-img" />
+          <span id="modalImageCaption" class="modal-img-caption"></span>
+        </div>
+        <div id="modalThumbs" class="modal-thumbs" hidden></div>
+      </div>
+
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-section-label" data-i18n="modal.highlights">Öne Çıkan Özellikler</div>
+      <ul id="modalHighlights" class="modal-highlights"></ul>
+      <div id="modalTags" class="project-tags"></div>
+      <div id="modalFooter" class="modal-footer">
+        <a id="modalGithubLink" href="" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <span data-i18n="modal.viewGithub">GitHub'da İncele</span> ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Copy Email Feedback)
+  ===================================================================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Kopyalandı!</span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
